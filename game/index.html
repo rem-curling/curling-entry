@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冰蓝冰壶馆 · Ice-Blue Curling Hall</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="hall">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎀</span>
+      <div>
+        <h1>冰蓝冰壶馆</h1>
+        <p>Ice-Blue Curling Hall</p>
+      </div>
+    </div>
+    <section class="scoreboard" aria-label="比分板">
+      <div class="score-cell">
+        <span class="score-label">局数 END</span>
+        <strong id="endLabel">第 1 / 3 局</strong>
+      </div>
+      <div class="score-cell hammer-cell">
+        <span class="score-label">后手 HAMMER</span>
+        <strong id="hammerLabel">AI 后手 🔨</strong>
+      </div>
+      <div class="score-cell">
+        <span class="score-label">比分 SCORE</span>
+        <strong id="scoreLabel">你 0 : 0 AI</strong>
+      </div>
+      <div class="score-cell stones-cell">
+        <span class="score-label">剩余壶</span>
+        <strong id="stonesLabel">你 ●●●●　AI ●●●●</strong>
+      </div>
+    </section>
+  </header>
+
+  <section class="play-area">
+    <div class="sheet-wrap">
+      <canvas id="sheet" width="560" height="820" aria-label="冰壶赛道"></canvas>
+      <div id="banner" class="banner" hidden></div>
+    </div>
+
+    <aside class="panel">
+      <p id="turnLabel" class="turn">轮到你投壶</p>
+      <p id="message" class="message">拖拽冰面瞄准，松开投壶；壶滑行时按住空格扫冰。</p>
+
+      <div class="meter-block">
+        <div class="meter-head"><span>力度</span><span id="powerValue">62%</span></div>
+        <div class="meter"><div id="powerFill"></div></div>
+        <div class="meter-head"><span>方向</span><span id="angleValue">0°</span></div>
+        <div class="meter angle-meter"><div id="angleFill"></div></div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-title">旋转</span>
+        <div class="button-row" role="group" aria-label="旋转">
+          <button type="button" data-spin="-1">↺ 左旋</button>
+          <button type="button" data-spin="0" class="selected">直线</button>
+          <button type="button" data-spin="1">右旋 ↻</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-title">AI 难度</span>
+        <div class="button-row" role="group" aria-label="AI 难度">
+          <button type="button" data-level="easy">轻松</button>
+          <button type="button" data-level="normal" class="selected">标准</button>
+          <button type="button" data-level="hard">高手</button>
+        </div>
+      </div>
+
+      <button id="throwButton" type="button" class="primary">投壶（Enter）</button>
+      <button id="sweepButton" type="button" class="sweep">🧹 按住扫冰（空格）</button>
+      <button id="newGameButton" type="button" class="ghost">重新开始</button>
+
+      <div class="legend">
+        <p><span class="dot you-dot"></span> 你：冰蓝壶</p>
+        <p><span class="dot ai-dot"></span> AI：奶油粉壶</p>
+        <p>← → 调方向 · ↑ ↓ 调力度</p>
+        <p>Q / E 旋转 · 空格扫冰</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script src="js/physics.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
